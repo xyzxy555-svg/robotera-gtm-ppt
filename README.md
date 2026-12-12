@@ -1,12 +1,36 @@
 # 星动纪元 GTM 制稿助手
 
-根据一段文字、数据表、现场照片或已有演示文稿，制作沿用星动纪元黑色母版的可编辑 PPT。适用于销售方案、产品介绍、项目排期、客户案例和 GTM 汇报。
+将文字、数据表、照片或旧稿做成星动纪元风格的可编辑 PowerPoint。适用于销售方案、产品介绍、客户案例、项目计划和 GTM 汇报。
+
+## 把这个链接发给豆包或 WorkBuddy
+
+```text
+请学习 https://github.com/xyzxy555-svg/robotera-gtm-ppt 里的星动纪元 PPT 规范。接下来在本次对话里按这个模板制稿，只使用我提供的业务数据，交付可编辑的 PPTX。
+```
+
+发完后可直接附上材料和要求，例如「给物流客户做一页案例，左边放现场照片，右边分开写单机峰值、平均节拍和验收目标」。若暂时只想学习风格，读完后简要说明版式和需要的素材，等收到任务再制稿。
+
+## 星动纪元 PPT 制稿规范
+
+以下规则可在能读取本页的对话中直接使用。能打开文件时，优先读取[完整制稿规则](https://raw.githubusercontent.com/xyzxy555-svg/robotera-gtm-ppt/main/SKILL.md)、[黑色母版](https://raw.githubusercontent.com/xyzxy555-svg/robotera-gtm-ppt/main/assets/black-theme.pptx)和[34 页参考图](https://raw.githubusercontent.com/xyzxy555-svg/robotera-gtm-ppt/main/assets/standard-pages.jpg)。
+
+1. **确定讲给谁听。** 按本次受众、核心结论和页数安排内容。单页只做一页，局部修改保留其余原稿。数据取自本次材料，保留统计周期、单位、型号与来源。缺少数值时留空或标明待确认，示例数据只用于理解版式。
+2. **沿用黑色母版。** 使用 16:9 宽屏和微软雅黑。正文采用黑灰渐变，保留右上白色 Logo。以 960 × 540 pt 画布为准，标题从左 47.5、上 37.5 pt 开始，字号 29–35 pt，正文从上 105 pt 开始。白色标题、灰色说明，重点数字用蓝色 `#3F66F6`。
+3. **按页型复用原稿。** 封面用 P1 的左侧两行标题与右侧抱箱机器人，目录用 P2 的暗色剪影与蓝色编号。公司、洞察、方案、案例的章节扉页依次参考 P3、P14、P18、P27。按本次章节重排编号。封底沿用 P34 的 THANKS、二维码、官网和邮箱。
+4. **让版式服务于结论。** 产品参数参考 P10–12，机型居中、两侧列关键参数。物流全景参考 P19，工程工位参考 P22–23，实施时间轴参考 P24。客户案例参考 P30–31，按现场难题、技术动作和结果配实拍图。动作对比参考 P32，使用连续实拍帧。更多细节见[版式索引](https://raw.githubusercontent.com/xyzxy555-svg/robotera-gtm-ppt/main/references/page-map.md)。
+5. **保留可编辑对象。** 标题、正文、数据图表和图片可独立选择。使用同型号产品原图，保持比例，客户现场照片只用于对应客户。交付前逐页检查换行、遮挡、裁切、Logo、日期和数据口径。
+
+## 在对话中制作文件
+
+- **能读取文件并制作 PPTX** 时，使用[完整素材与脚本包](https://raw.githubusercontent.com/xyzxy555-svg/robotera-gtm-ppt/main/dist/robotera-gtm-ppt.zip)，按包内 `SKILL.md` 选择母版和参考页。可用平台自带的演示文稿工具打开母版，或按下方说明在本地生成。用户的业务材料只用于本次制稿，无需上传到 GitHub。
+- **只能阅读网页** 时，按上述规则输出每页标题、结论、分区文案、图片位置、图表数据及参考页码。没有读取到母版或没有实际生成文件时，说明当前可交付的内容。
+- **希望后续对话反复调用** 时，可按下方说明导入本地技能。读取链接只提供当前对话的参考，能否保存为长期技能取决于客户端。
+
+## 可选安装
 
 **[下载 WorkBuddy / 豆包工作安装包（v1.0.0，14.6 MB）](https://github.com/xyzxy555-svg/robotera-gtm-ppt/raw/refs/heads/main/dist/robotera-gtm-ppt.zip)**　·　[安装与试排](references/quickstart.md)　·　[查看全部 34 页版式](assets/standard-pages.jpg)
 
-内含产品原图与客户现场照片。请在已获授权的团队内使用。访问私有仓库需先登录有权限的 GitHub 账号。
-
-## 三步开始
+产品原图、客户现场照片及品牌标识请在获得相应授权的范围内使用。
 
 1. 下载上方的 `robotera-gtm-ppt.zip`。请直接使用这个安装包，GitHub 的「Code → Download ZIP」会打包整个代码仓库并额外套一层目录。
 2. 在 **WorkBuddy** 选择「技能 → 添加技能 → 上传技能」。在 **豆包工作电脑端** 进入技能管理，选择导入本地技能。若选择器只接受文件夹，将安装包解压到 `robotera-gtm-ppt`，选择直接含 `SKILL.md` 的目录。
