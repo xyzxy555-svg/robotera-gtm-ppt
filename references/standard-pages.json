@@ -1,0 +1,17 @@
+{
+  "1": {"type":"cover","title":"星动纪元\n快递物流解决方案","date":"2026年12月"},
+  "2": {
+    "type":"agenda",
+    "items":[
+      {"title":"我们是谁","points":["公司介绍","产品介绍"]},
+      {"title":"为什么做","points":["物流行业洞察"]},
+      {"title":"做什么","points":["行业解决方案"]},
+      {"title":"实践验证","points":["邮政案例"]}
+    ]
+  },
+  "3": {"type":"chapter","number":1,"variant":"company","title":"公司介绍"},
+  "14": {"type":"chapter","number":2,"variant":"insight","title":"物流行业洞察"},
+  "18": {"type":"chapter","number":3,"variant":"solution","title":"物流全场景解决方案"},
+  "27": {"type":"chapter","number":4,"variant":"case","title":"落地案例"},
+  "34": {"type":"closing","title":"THANKS"}
+}
