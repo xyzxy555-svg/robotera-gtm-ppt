@@ -1,0 +1,102 @@
+{
+  "practice": {
+    "relation": "process",
+    "reason": "三个动作有明确先后顺序。"
+  },
+  "people": {
+    "relation": "overview",
+    "reason": "三个角色都围绕同一培训任务，各自承担一部分职责。"
+  },
+  "ability": {
+    "relation": "progression",
+    "reason": "每一级需要掌握上一级动作，再加入新的要求。"
+  },
+  "owners": {
+    "relation": "groups",
+    "reason": "按负责人将四项交付分成两组。",
+    "groups": [
+      {
+        "label": "店长",
+        "indices": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "带教师傅",
+        "indices": [
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "handoff": {
+    "relation": "groups",
+    "reason": "按练习和复盘两项工作对照两轮活动。",
+    "groups": [
+      {
+        "label": "第一轮",
+        "indices": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "第二轮",
+        "indices": [
+          3,
+          4
+        ]
+      }
+    ],
+    "read_by": "dimension"
+  },
+  "support": {
+    "relation": "matrix",
+    "reason": "经验与任务难度交叉得到四种不同安排。",
+    "axes": {
+      "columns": [
+        "常规任务",
+        "复杂任务"
+      ],
+      "rows": [
+        "初次接触",
+        "已有经验"
+      ]
+    },
+    "cells": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "highlight": 4
+  },
+  "feedback": {
+    "relation": "cause",
+    "reason": "示例展示从反馈到练习目标的作用过程。"
+  },
+  "priority": {
+    "relation": "emphasis",
+    "reason": "一项建议和两个例子承担不同作用。",
+    "primary": 1
+  },
+  "coach": {
+    "relation": "process",
+    "reason": "四个环节逐步交付，动作涉及双方，保留必要说明。"
+  },
+  "observe": {
+    "relation": "overview",
+    "reason": "沿着一个总问题拆出三个独立观察维度。",
+    "prefer": "branch"
+  },
+  "materials": {
+    "relation": "parallel",
+    "reason": "四类材料平级，不代表先后顺序或两个坐标维度。"
+  },
+  "criteria": {
+    "relation": "drivers",
+    "reason": "三个观察结果共同支持同一项判断。"
+  }
+}

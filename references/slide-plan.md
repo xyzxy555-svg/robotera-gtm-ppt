@@ -1,6 +1,6 @@
-优先按 native-layouts.md 复用原稿可编辑构图。只有明确要求清单时才用 content 并设置 "layout":"list"。
+# 专用证据页与旧版输入
 
-# 填版输入
+新主题先按 [选版指南](selection.md) 完成观点和关系分析。专用证据页在关系稿中使用 relation=exhibit，将下表中的单页配置放入 exhibit。已有 JSON 可使用以下旧版接口。
 
 顶层为 {"slides":[...]}。JSON 使用 UTF-8；每张有 type，可用 notes 写演讲备注或证据来源。示例见 example.json。外部图片路径相对于 JSON 文件。支持 PNG、JPEG，优先横图。使用可运行 Python 环境从技能目录调用：
 
@@ -11,9 +11,9 @@
 | cover | title，可用换行拆成两行；date 可省 |
 | agenda | items 2–4 项，每项 title、可选 points（0–2 个短语）。编号自动生成 |
 | chapter | number（1–99），variant 取 company、insight、solution、case；title |
-| content | title、可选 subtitle；items 1–5 项，每项 title、body；可选 note |
+| content | layout 固定为 list，title、可选 subtitle；items 1–5 项，每项 title、body；可选 note |
 | figure | title、可选 subtitle；image（照片路径）、可选 caption；items 1–3 项，每项 title、body |
-| case | title、可选 subtitle；items 2–4 项，每项 title、body、可选 image；可选 note 记录条件。比较两至四组方案也可用这个版式 |
+| case | title、可选 subtitle；items 2–4 项，每项 title、body、必填 image；可选 note 记录条件。比较两至四组方案也可用这个版式 |
 | timeline | title、可选 subtitle；stages 2–5 个短名称；tasks 1–5 个对象，含 title、start、end，序号从 1 开始并包含首尾；可选 note |
 | chart | title、可选 subtitle；categories 2–8 项，values 等长数值数组，series 为指标名，unit 为单位，note 可记期间和来源。生成可右键编辑数据的 PowerPoint 柱状图 |
 | closing | 可选 title（默认 THANKS）、contact 和 qr，默认带原稿联系方式和二维码 |
@@ -22,7 +22,7 @@
 
     {"slides":[{"type":"chart","title":"两班次有效供包量","categories":["早班","晚班"],"values":[780,820],"series":"有效供包量","unit":"件 / 小时","note":"填版示例数据"}]}
 
-标题使用短主谓句；目录标题优先四到六个汉字；单条说明优先一句，不超过两三行。章节标题较长时提取短章名，把范围或限定条件写进首张正文。若用户指定文字不可改，保留原文并另行调整文本框。case 没提供图片时使用文字对比；figure 必须使用真实图片。没有数值但希望介绍验证方法时用 content 写测量口径。
+标题使用短主谓句；目录标题优先四到六个汉字；单条说明优先一句，不超过两三行。章节标题较长时提取短章名，把范围或限定条件写进首张正文。若用户指定文字不可改，保留原文并另行调整文本框。case 每项都要有对应图片，无图请改走观点稿与关系稿；figure 必须使用真实图片。只有用户明确要求逐行清单才用 content，须附上 "layout":"list"。
 
 ## 直接套用标准页
 

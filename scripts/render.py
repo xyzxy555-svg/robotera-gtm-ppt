@@ -217,8 +217,10 @@ def figure(slide,d,base):
 
 
 def cases(slide,d,base):
-    header(slide,d)
     items=entries(d,"items",2,4)
+    if not all(t.get("image") for t in items):
+        raise ValueError("case 仅用于有逐项图片的案例。文字稿请先拆观点并分析关系，用 pages 和 --logic 选版。")
+    header(slide,d)
     gap=18
     w=(862-(len(items)-1)*gap)/len(items)
     for i,item in enumerate(items):
@@ -470,12 +472,27 @@ RENDER = {"sequence":sequence,"focus":focus,"funnel":analysis,"waterfall":analys
 
 if __package__:
     from .native import native
+    from . import story, exhibits
 else:
     from native import native
+    import story, exhibits
 RENDER["native"]=native
+RENDER["reasoned"]=lambda slide,d,base:exhibits.draw(slide,d,base,text,contained_picture,image_path)
 
-def build(plan_file, output):
+def build(plan_file, output, logic_file=None, plan_only=False):
     data=json.loads(plan_file.read_text(encoding="utf-8-sig"))
+    if output.resolve() in [p.resolve() for p in (logic_file,plan_file) if p] or output.suffix.lower()!='.pptx':
+        raise ValueError("请使用独立的 .pptx 输出路径")
+    if "pages" in data:
+        slides,summary=story.prepare(data,logic_file)
+        data={"slides":slides}
+        output.parent.mkdir(parents=True,exist_ok=True)
+        report=output.with_suffix(".plan.md")
+        report.write_text(summary,encoding="utf8")
+        print(report)
+        if plan_only:return
+    elif logic_file or plan_only or any(s.get("type")=="reasoned" for s in data.get("slides",[])):
+        raise ValueError("新版关系选版请使用 brief、pages 和 --logic")
     if not isinstance(data.get("slides"),list) or not data["slides"]:
         raise ValueError("slides must contain at least one slide")
     prs=Presentation(ASSETS/"black-theme.pptx")
@@ -518,6 +535,8 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--logic",type=Path,help="Second pass: relationship and evidence by page ID")
+    parser.add_argument("--plan-only",action="store_true",help="Write the layout decision report without drawing")
     args=parser.parse_args()
-    build(args.plan,args.output)
+    build(args.plan,args.output,args.logic,args.plan_only)
 
