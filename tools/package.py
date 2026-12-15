@@ -3,6 +3,7 @@ from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+import gzip
 import argparse
 import json
 
@@ -20,8 +21,10 @@ def entries():
             if not f.is_file() or f.name.startswith("."):
                 continue
             key = f.relative_to(ROOT).as_posix()
-            if key not in ORDER and f.suffix.lower() in {".png", ".jpg", ".txt", ".py", ".md", ".json", ".pptx", ".pdf"}:
+            if key not in ORDER and f.suffix.lower() in {".png", ".jpg", ".txt", ".py", ".md", ".json", ".pptx", ".pdf", ".ps1"}:
                 yield key
+    for ref in sorted((ROOT / "assets" / "native").glob("*.xml")):
+        yield ref.relative_to(ROOT).as_posix()
     yield from ORDER
 
 
@@ -39,6 +42,9 @@ def build():
             data = p.read_bytes()
             if path.endswith(".json"):
                 json.loads(data.decode("utf-8"))
+            if path.endswith(".xml"):
+                data = gzip.compress(data, compresslevel=9, mtime=0)
+                path += ".gz"
             total += len(data)
             if len(data) > 2_000_000:
                 raise ValueError(f"File larger than 2 MB: {path}")
@@ -68,6 +74,9 @@ if __name__ == "__main__":
                 if existing.read(key) != new.read(key):
                     raise SystemExit(f"Archive content differs: {key}")
         payload = dest.read_bytes()
+        expected = (dest.parent / "SHA256SUMS").read_text(encoding="ascii").split()[0]
+        if sha256(payload).hexdigest() != expected:
+            raise SystemExit("SHA256SUMS does not match")
     else:
         dest.parent.mkdir(exist_ok=True)
         dest.write_bytes(payload)

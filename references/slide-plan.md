@@ -1,3 +1,5 @@
+优先按 native-layouts.md 复用原稿可编辑构图。只有明确要求清单时才用 content 并设置 "layout":"list"。
+
 # 填版输入
 
 顶层为 {"slides":[...]}。JSON 使用 UTF-8；每张有 type，可用 notes 写演讲备注或证据来源。示例见 example.json。外部图片路径相对于 JSON 文件。支持 PNG、JPEG，优先横图。使用可运行 Python 环境从技能目录调用：

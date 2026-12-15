@@ -1,0 +1,90 @@
+{
+  "slides": [
+    {
+      "type": "native",
+      "ref": 10,
+      "text": {
+        "521": "双足机器人的作业范围与操作精度"
+      },
+      "reuse_original": true
+    },
+    {
+      "type": "native",
+      "ref": 19,
+      "text": {
+        "988": "从收寄到派送，机器人在哪些环节参与作业？"
+      },
+      "reuse_original": true
+    },
+    {
+      "type": "native",
+      "ref": 22,
+      "text": {
+        "1197": "小件供包工位如何接入现有产线"
+      },
+      "reuse_original": true
+    },
+    {
+      "type": "native",
+      "ref": 23,
+      "text": {
+        "1200": "机器人、供包设备与现场系统如何协同作业"
+      },
+      "reuse_original": true
+    },
+    {
+      "type": "native",
+      "ref": 26,
+      "text": {
+        "1513": "从物流现场验证到跨行业部署"
+      },
+      "reuse_original": true
+    },
+    {
+      "type": "native",
+      "ref": 30,
+      "text": {},
+      "reuse_original": true
+    },
+    {
+      "type": "native",
+      "ref": 31,
+      "text": {},
+      "reuse_original": true
+    },
+    {
+      "type": "native",
+      "ref": 32,
+      "text": {},
+      "reuse_original": true
+    },
+    {
+      "type": "native",
+      "ref": 7,
+      "text": {},
+      "reuse_original": true
+    },
+    {
+      "type": "native",
+      "ref": 12,
+      "text": {
+        "616": "灵巧手有 21 个主动自由度和 18 个触觉传感器"
+      },
+      "reuse_original": true
+    },
+    {
+      "type": "native",
+      "ref": 15,
+      "text": {
+        "733": "具身智能补足物流自动化的“最后一米”"
+      },
+      "reuse_original": true
+    },
+    {
+      "type": "native",
+      "ref": 24,
+      "text": {},
+      "reuse_original": true
+    }
+  ]
+}

@@ -1,35 +1,36 @@
 ---
 name: robotera-gtm-ppt
-display_name: 星动纪元 GTM 制稿助手
-display_name_en: RobotEra GTM Presentations
-description: 用户提出按星动纪元、RobotEra、星动黑色模板、物流标准稿制作或修改 PPT、方案、案例、销售汇报时使用。将文字、图片、数据或旧稿排成可编辑的品牌 PowerPoint。支持任意主题的整稿和单页。
-description_zh: 把业务材料制作成星动纪元黑色模板 PPT，内含物流标准页、品牌图片和可编辑图表。
-description_en: Build editable RobotEra presentations with a black master, reference pages, and product images.
-version: "1.0.0"
-author: "RobotEra GTM"
-icon: assets/icon.png
+description: 按星动纪元 RobotEra 黑色品牌模板和物流解决方案风格制作或修改可编辑 PPT，适用于 GTM 汇报、客户案例、机器人产品及经营分析。用户指定星动模板、物流标准稿或本技能时使用。
+metadata:
+  version: "4.1.0"
+  author: RobotEra GTM
 ---
-# 星动纪元 GTM 制稿助手
+# 星动纪元 GTM PPT · 4.1
 
-## 先认准两份标准文件
+## 优先复用原稿构图
 
-- 所有新正文都从 `assets/black-theme.pptx` 的“标题与项目符号”版式创建。随包母版沿用《黑色模板》的原版式和 Logo，仅压缩背景图。任意新主题、单页、插页、图表、图片页和自定义正文都保留原母版的黑灰渐变、右上白色 Logo、画幅和版心。已有文稿局部改稿按用户限定的范围编辑原对象。
-- 34 页《星动纪元快递物流解决方案》（2026 年 12 月版）按原页码分为五份，分别为 `assets/logistics-01-09.pdf`、`assets/logistics-10-16.pdf`、`assets/logistics-17-22.pdf`、`assets/logistics-23-27.pdf`、`assets/logistics-28-34.pdf`。先看 `assets/standard-pages.jpg` 和 `references/page-map.md`，再打开对应文件核对原稿。文件内页序为原页码减起始页码加一，如 P24 在第 23–27 页文件的第 2 页。
-- 需要封面、目录、章扉、封底时直接复用 `references/standard-pages.json`。选用页码依次为 1、2、3、14、18、27、34。保留原图、字号和位置。单页指令直接做该页。整稿按实际章节决定结构，遵守用户指定的页数。
+先读 references/native-layouts.md 和 references/native.json。原稿有匹配页面时优先使用 native，保留可编辑对象组、非等宽区域、图像裁切、局部引线与层级。客户联合标志页使用同一黑底、无重复 Logo 的空白版式。参考页的标题位置优先于通用坐标。内容变化时逐一核对对象，严禁将无关客户、数字或历史结论带进新稿。
 
-## 把本次材料排进模板
+普通正文不默认生成清单。仅在用户确实需要逐行清单时使用 content 加 layout=list。动作过程优先放大关键动作，要求总览才使用多列帧。经营图表用于解释真实数据。找不到匹配版式时先按内容重新设计，明确主图、证据与标注的空间关系，不能把独立的视觉元素压成同样大小的行列。交付前将渲染图与对应原稿并排对照，检查主体占比、视觉顺序、标注落点和品牌区，修正错位或重叠。
 
-1. 从文字、表格、照片、草图或旧稿提取受众、要讲的结论、页数及必须保留的原文。用户已指定版式或局部修改时优先执行。保留草图的栏目、关系与顺序。
-2. 标准物流稿可以原样复用 7 张结构页。新主题保持构图，替换封面标题与日期、目录与章名，按真实顺序给章节编号。总目录概括全稿，章扉每次只引入一个章节。封底默认保留原稿的 THANKS、品牌二维码、官网和 Sales@robotera.com。
-3. 依据内容和证据选正文。机型规格用中间产品图加两侧参数，端到端流程用全景图，工位关系用现场图，进场计划用时间轴，动作效果用成对的前后帧。数据页优先可编辑图表。对照标准 PDF 重现内容层次与留白。每张正文都沿用黑色模板的内容布局。
-4. 机器人用 `references/page-map.md` 中的真实原图或本次同型号素材。保持面罩、机身、手指、底座和 Logo 的原始造型。产品型号与照片相符，图片等比缩放并保留关键动作。只有在对应客户的案例中使用其数据和现场照。用户换主题时同步替换旧数字、标签、图表数据和备注。
-5. 按 `references/slide-plan.md` 编写 UTF-8 JSON。在技能目录运行 `python -B scripts/render.py plan.json result.pptx`。需要 python-pptx 和 Pillow。参考 `references/example.json` 的 12 页整稿与 `references/body-examples.json` 的机型、全景和动作范例。脚本暂未内置的版式，在同一黑色母版上用原生文字、线条、表格、图表和独立图片完成。
-6. 渲染并逐页检查成稿。封面、目录、扉页、封底与指定标准页对应，正文有正确的母版和品牌区。核对标题换行、内容裁切、编号、案例单位和日期。确认标题、数字和图片可以单选，图表可以编辑数据。交付可编辑 PPTX。
+## 每页先找证据，再定构图
 
-## 运行与交付
+先看 assets/standard-pages.jpg 和 references/page-map.md。对照 assets 下对应页码的物流 PDF，确定主图或数据占比、留白、标题位置和阅读顺序。每张正文先在内部写清「受众看完要记住什么，画面中哪里可以看出这一点」。按 references/design.md 选择最能解释结论的画法。参考稿只提供构图和已核实的素材，客户、数据、现场照片不得跨项目混用。只用用户授权的素材，客户资料留在本地。
 
-- 仅用于指定星动纪元模板或明确调用本技能的任务。先读取用户的材料和页数要求。原始文档只读，工作文件和成稿写到本次任务的可写目录。不要把客户照片、文件或数据发到外部服务。
-- 已具备生成 PPTX 的环境时直接完成制稿。找到含此文件的目录，用该目录下的 `scripts/render.py`。计划与输出使用绝对路径，含空格的路径加引号。可按环境选择 python、python3 或 py -3。
-- 先用 `python -c "import pptx, PIL"` 检查依赖。缺少依赖且环境允许时，在项目虚拟环境内运行 `python -m pip install -r scripts/requirements.txt`。生成演示文稿无需联网、账号或 API 密钥。
-- 文字超长时拆分页面或压缩措辞，保留用户指定的原文和数值。脚本不可用时优先用平台的演示工具打开随包母版，按同一规范填版。仅能输出文字时按 `references/portable-prompt.txt` 提供逐页内容，说明仍需导出 PPTX。
-- 给用户可编辑的 .pptx 成稿。明确指出缺失的关键图片或尚未核实的指标。示例仅演示结构。首次使用和试排可查 `references/quickstart.md`。
+按用户指定页数和范围制作。单页、局部修改不额外插页，局部改稿只修改指定对象。整稿从 references/standard-pages.json 按需选用封面 P1、目录 P2、章扉 P3/14/18/27、封底 P34，按实际章节重排编号、标题、日期。短稿可省略目录和章扉。移除不适用的原稿文字、数字和备注。勿把 9 页母版或示例页数当成篇幅。
+
+## 品牌固定项
+
+- 16:9，正文用 assets/black-theme.pptx 中的“标题与项目符号”版式。保留原黑底、黑灰渐变、右上白色 Logo 和版心。结构页沿用原构图。所有可编辑文字统一微软雅黑（Microsoft YaHei），包括英文、数字、图例、坐标轴、页脚及备注。保留原 Logo 图形。缺字库时说明替代显示风险。
+- 960 × 540 pt 画幅，正文页标题从左 47、上 35 pt 起，通常 29–35 pt。主文字银白 #F5F7FA，说明灰 #BEC7D3，品牌蓝 #3F66F6 标重点，小字优先浅蓝 #97B3FF。图表透明底。画面优先给产品、动作和关键数据。避免大段白字、重复卡片、无关发光装饰和满屏蓝色。
+- 用真实同型号产品和原始现场图。保持图像比例，保留手指、箱体、面单、底座等关键细节。每个标注就近对应画面。无图时用已有数据、关系、流程组织页面，禁止伪造实拍或数据。
+
+## 制作与检查
+
+按 references/slide-plan.md 与 references/design.md 写 UTF-8 JSON。示例见 references/example.json、body-examples.json 和 v4-examples.json。示例经营数字只供测试。首次使用先运行 python -m pip install -r scripts/requirements.txt。公开版利用 pypdf 从随包 PDF 读取配图，保留可编辑文字和图层。在技能目录执行：
+
+    python -B scripts/render.py plan.json result.pptx
+
+输出写入本次可写工作区，使用绝对路径，保留原件。整稿生成时脚本统一主题和文字字体。局部修改旧稿时勿调用全稿字体归一化。脚本未覆盖的内容可在同一母版上用原生对象单独设计。无法运行时按 references/portable-prompt.txt 使用平台可用工具，说明实际交付格式。
+
+Windows 装有 PowerPoint 时可运行 PowerShell 脚本 ./scripts/review.ps1 result.pptx，输出逐页 PNG 和疑似文字溢出项。其他环境用可用的渲染器。先看整稿缩略图对比节奏，再放大每一页按 references/design.md 复核。修复后重渲染。报告尚未验证的项目，未看过画面时不得宣称视觉验收通过。交付可编辑 PPTX。

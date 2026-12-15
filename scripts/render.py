@@ -16,6 +16,10 @@ if __package__:
     from .standard import ASSETS, resolve_page, image_path
 else:
     from standard import ASSETS, resolve_page, image_path
+if __package__:
+    from .brand import normalize
+else:
+    from brand import normalize
 FONT = "Microsoft YaHei"
 WHITE, MUTED, BLUE, LIGHT, PANEL, LINE = "F5F7FA", "BEC7D3", "3F66F6", "97B3FF", "161A22", "343B4B"
 STANDARD = {"cover", "agenda", "chapter", "closing"}
@@ -76,6 +80,12 @@ def rect(slide, name, box, color):
     shape.name = name
     shape.fill.solid()
     shape.fill.fore_color.rgb = RGBColor.from_string(color)
+    if name in ("阶段规模","金额变化"):
+        shape.fill.gradient()
+        shape.fill.gradient_angle = 90
+        stops=shape.fill.gradient_stops
+        for stop,shade in zip(stops,({"3F66F6":"1C3587","3156B7":"172E6A","97B3FF":"456DD5","87909E":"434D60"}[color],color)):
+            stop.color.rgb=RGBColor.from_string(shade)
     shape.line.fill.background()
     return shape
 
@@ -180,6 +190,8 @@ def closing(slide, d, base):
 
 
 def content(slide,d,base):
+    if d.get("layout")!="list":
+        raise ValueError("content requires an explicit layout. Choose native with ref and text/photos, a purpose-built page, or layout=list for a requested list.")
     header(slide,d)
     items=entries(d,"items",1,5)
     top=150 if d.get("subtitle") else 112
@@ -252,7 +264,8 @@ def chart(slide,d,base):
     table=CategoryChartData()
     table.categories=labels
     table.add_series(d["series"],values)
-    obj=slide.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED,Pt(62),Pt(159),Pt(830),Pt(300),table)
+    trend=d.get("style")=="trend"
+    obj=slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS if trend else XL_CHART_TYPE.COLUMN_CLUSTERED,Pt(62),Pt(159),Pt(830),Pt(300),table)
     obj.name="可编辑数据图表"
     ch=obj.chart
     ch.has_legend=False
@@ -268,7 +281,20 @@ def chart(slide,d,base):
     ser=ch.series[0]
     ser.format.fill.solid()
     ser.format.fill.fore_color.rgb=RGBColor.from_string(BLUE)
-    ser.format.line.fill.background()
+    if trend:
+        ser.format.line.color.rgb=RGBColor.from_string(LIGHT)
+        ser.format.line.width=Pt(2.75)
+        ser.marker.size=7
+        ser.marker.format.fill.solid()
+        ser.marker.format.fill.fore_color.rgb=RGBColor.from_string(BLUE)
+    else:
+        ser.format.line.fill.background()
+        if "highlight" in d:
+            index=labels.index(d["highlight"])
+            ser.format.fill.fore_color.rgb=RGBColor.from_string("435576")
+            point=ser.points[index]
+            point.format.fill.solid()
+            point.format.fill.fore_color.rgb=RGBColor.from_string(BLUE)
     ch.value_axis.has_major_gridlines=False
     for axis in [ch.value_axis,ch.category_axis]:
         axis.format.line.color.rgb=RGBColor.from_string(LINE)
@@ -277,7 +303,7 @@ def chart(slide,d,base):
         axis.tick_labels.font.color.rgb=RGBColor.from_string(MUTED)
     plot=ch.plots[0]
     plot.has_data_labels=True
-    plot.data_labels.position=XL_LABEL_POSITION.OUTSIDE_END
+    plot.data_labels.position=XL_LABEL_POSITION.ABOVE if trend else XL_LABEL_POSITION.OUTSIDE_END
     plot.data_labels.font.name=FONT
     plot.data_labels.font.size=Pt(14)
     plot.data_labels.font.color.rgb=RGBColor.from_string(WHITE)
@@ -363,10 +389,90 @@ def actions(slide, d, base):
          align=PP_ALIGN.CENTER, minimum=11)
 
 
-RENDER = {"cover":cover,"agenda":agenda,"chapter":chapter,"content":content,
+def sequence(slide,d,base):
+    header(slide,d)
+    for i,frame in enumerate(entries(d,"frames",2,2)):
+        x=47+441*i
+        contained_picture(slide,"实拍 "+str(i+1),image_path(base,frame["image"]),(x,139,425,239))
+        rect(slide,"时间线",(x,386,425,1),LINE)
+        rect(slide,"时间点",(x,385,46,3),BLUE)
+        text(slide,"帧序",f"0{i+1}",(x,399,47,38),22,LIGHT,True)
+        text(slide,"动作",frame["title"],(x+54,399,371,38),22,WHITE,True,minimum=17)
+        text(slide,"动作细节",frame["body"],(x+54,440,369,48),15,MUTED,wrap=True)
+    text(slide,"实拍来源",d.get("note",""),(47,499,865,27),12,MUTED)
+
+
+def focus(slide,d,base):
+    header(slide,d)
+    contained_picture(slide,"主体实拍",image_path(base,d["image"]),(47,144,532,316))
+    items=entries(d,"items",2,3)
+    for i,item in enumerate(items):
+        y=148+i*312/len(items)
+        rect(slide,"分隔线",(609,y,298,0.8),LINE)
+        text(slide,"序号",f"{i+1:02d}",(609,y+9,39,32),16,LIGHT,True)
+        text(slide,"动作",item["title"],(651,y+6,254,37),20,WHITE,True,minimum=16)
+        text(slide,"依据",item["body"],(651,y+45,257,53),14,MUTED,wrap=True)
+    text(slide,"来源",d.get("note",""),(47,481,862,38),12,MUTED,wrap=True)
+
+
+def analysis(slide,d,base):
+    from math import isfinite
+    header(slide,d)
+    labels=entries(d,"categories",2,6)
+    values=d["values"]
+    if len(labels)!=len(values) or not all(type(v) in (int,float) and isfinite(v) for v in values):
+        raise ValueError("one finite value per category required")
+    unit=d["unit"]
+    if d["type"]=="funnel":
+        if values[0]<=0 or min(values)<0 or values!=sorted(values,reverse=True):
+            raise ValueError("funnel needs decreasing non-negative counts and a positive start")
+        pitch=314/len(labels)
+        for i,(label,v) in enumerate(zip(labels,values)):
+            y=146+i*pitch+pitch/2-12
+            text(slide,"阶段",label,(48,y,179,28),17,WHITE,minimum=14)
+            width=411*v/values[0]
+            if width:
+                rect(slide,"阶段规模",(237+(411-width)/2,y+12-pitch*.30,width,pitch*.60),BLUE if not i else "3156B7")
+            text(slide,"数量",f"{v:,} {unit}",(666,y,129,28),17,WHITE,True,minimum=12)
+            rate="起始" if not i else (f"{v/values[i-1]:.1%}" if values[i-1] else "—")
+            text(slide,"上一步转化率",rate,(804,y,103,28),16,LIGHT,align=PP_ALIGN.RIGHT)
+        text(slide,"口径","环节转化率",(785,123,122,24),12,MUTED,align=PP_ALIGN.RIGHT)
+    else:
+        levels=[0]
+        for v in values:
+            levels.append(levels[-1]+v)
+        lo,hi=min(levels),max(levels)
+        def pos(v):
+            return 403-206*(v-lo)/(hi-lo or 1)
+        labels=labels+[d.get("total","期末")]
+        pitch=848/len(labels)
+        rect(slide,"零轴",(52,pos(0),848,1),LINE)
+        for i,label in enumerate(labels):
+            x=52+i*pitch
+            end=i==len(labels)-1
+            a,b=(0,levels[-1]) if end else (levels[i],levels[i+1])
+            top=min(pos(a),pos(b))
+            rect(slide,"金额变化",(x+.19*pitch,top,.62*pitch,max(1,abs(pos(a)-pos(b)))),
+                 BLUE if end or not i else (LIGHT if b>=a else "87909E"))
+            if not end:
+                rect(slide,"衔接",(x+.81*pitch,pos(b),.38*pitch,1),"647289")
+            amount=f"{b-a:+,.6g}" if i and not end else f"{b:,.6g}"
+            text(slide,"数值",amount,(x,top-28,pitch,26),15,WHITE,True,align=PP_ALIGN.CENTER,minimum=11)
+            text(slide,"项目",label,(x,418,pitch,42),15,MUTED,align=PP_ALIGN.CENTER,minimum=11)
+        text(slide,"单位",unit,(52,133,430,26),13,MUTED)
+    text(slide,"数据来源",d.get("note",""),(48,478,862,45),13,MUTED,wrap=True)
+
+
+RENDER = {"sequence":sequence,"focus":focus,"funnel":analysis,"waterfall":analysis,"cover":cover,"agenda":agenda,"chapter":chapter,"content":content,
           "figure":figure,"case":cases,"chart":chart,"timeline":timeline,"closing":closing,
           "product":product,"panorama":panorama,"actions":actions}
 
+
+if __package__:
+    from .native import native
+else:
+    from native import native
+RENDER["native"]=native
 
 def build(plan_file, output):
     data=json.loads(plan_file.read_text(encoding="utf-8-sig"))
@@ -385,7 +491,8 @@ def build(plan_file, output):
         try:
             d=resolve_page(d)
             kind=d["type"]
-            slide=prs.slides.add_slide(blank_layout if kind in STANDARD else body_layout)
+            joint_logo=kind=="native" and int(d["ref"]) in (30,31,32)
+            slide=prs.slides.add_slide(blank_layout if kind in STANDARD or joint_logo else body_layout)
             for shape in list(slide.shapes):
                 shape._element.getparent().remove(shape._element)
             RENDER[kind](slide,d,plan_file.parent)
@@ -399,6 +506,7 @@ def build(plan_file, output):
         with tempfile.NamedTemporaryFile(dir=output.parent,suffix=".pptx",delete=False) as f:
             tmp=Path(f.name)
         prs.save(tmp)
+        normalize(tmp)
         Presentation(tmp)
         tmp.replace(output)
     finally:
@@ -412,3 +520,4 @@ if __name__=="__main__":
     parser.add_argument("output",type=Path)
     args=parser.parse_args()
     build(args.plan,args.output)
+
