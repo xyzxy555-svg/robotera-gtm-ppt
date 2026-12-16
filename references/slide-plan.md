@@ -1,6 +1,6 @@
 # 专用证据页与旧版输入
 
-新主题先按 [选版指南](selection.md) 完成观点和关系分析。专用证据页在关系稿中使用 relation=exhibit，将下表中的单页配置放入 exhibit。已有 JSON 可使用以下旧版接口。
+新主题先用 [自由画布](canvas.md)。需要整页原生图表、原稿或某种专用证据时，按本次内容决定是否把下文单页配置放入 design.json 的 exhibit。已有 JSON 仍可使用以下接口。
 
 顶层为 {"slides":[...]}。JSON 使用 UTF-8；每张有 type，可用 notes 写演讲备注或证据来源。示例见 example.json。外部图片路径相对于 JSON 文件。支持 PNG、JPEG，优先横图。使用可运行 Python 环境从技能目录调用：
 

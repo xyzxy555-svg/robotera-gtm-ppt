@@ -472,17 +472,25 @@ RENDER = {"sequence":sequence,"focus":focus,"funnel":analysis,"waterfall":analys
 
 if __package__:
     from .native import native
-    from . import story, exhibits
+    from . import story, exhibits, canvas, compose
 else:
     from native import native
-    import story, exhibits
+    import story, exhibits, canvas, compose
 RENDER["native"]=native
+RENDER["canvas"]=lambda slide,d,base:canvas.draw(slide,d,base,text,image_path)
 RENDER["reasoned"]=lambda slide,d,base:exhibits.draw(slide,d,base,text,contained_picture,image_path)
 
-def build(plan_file, output, logic_file=None, plan_only=False):
+def build(plan_file, output, logic_file=None, plan_only=False, *, design_file=None, proofs=None, page_id=None, assemble=None):
     data=json.loads(plan_file.read_text(encoding="utf-8-sig"))
     if output.resolve() in [p.resolve() for p in (logic_file,plan_file) if p] or output.suffix.lower()!='.pptx':
         raise ValueError("请使用独立的 .pptx 输出路径")
+    if design_file:
+        if logic_file or output.resolve()==design_file.resolve():
+            raise ValueError("请单独使用 --design，并指定独立输出路径")
+        return compose.run(plan_file,output,design_file,plan_only,proofs,page_id,assemble,
+                           lambda slides,path: emit(slides,path,plan_file))
+    if proofs or page_id or assemble:
+        raise ValueError("试画和合稿请使用 --design")
     if "pages" in data:
         slides,summary=story.prepare(data,logic_file)
         data={"slides":slides}
@@ -491,10 +499,14 @@ def build(plan_file, output, logic_file=None, plan_only=False):
         report.write_text(summary,encoding="utf8")
         print(report)
         if plan_only:return
-    elif logic_file or plan_only or any(s.get("type")=="reasoned" for s in data.get("slides",[])):
-        raise ValueError("新版关系选版请使用 brief、pages 和 --logic")
+    elif logic_file or plan_only or any(s.get("type") in ("reasoned","canvas") for s in data.get("slides",[])):
+        raise ValueError("新主题请使用 brief、pages 和 --design")
     if not isinstance(data.get("slides"),list) or not data["slides"]:
         raise ValueError("slides must contain at least one slide")
+    return emit(data["slides"],output,plan_file)
+
+
+def emit(slides,output,plan_file):
     prs=Presentation(ASSETS/"black-theme.pptx")
     # The two layout names are fixed by the supplied PowerPoint master.
     body_layout = prs.slide_layouts.get_by_name("标题与项目符号")
@@ -504,7 +516,7 @@ def build(plan_file, output, logic_file=None, plan_only=False):
     seed=prs.slides._sldIdLst[0]
     prs.part.drop_rel(seed.rId)
     prs.slides._sldIdLst.remove(seed)
-    for idx,d in enumerate(data["slides"],1):
+    for idx,d in enumerate(slides,1):
         try:
             d=resolve_page(d)
             kind=d["type"]
@@ -535,8 +547,13 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan",type=Path)
     parser.add_argument("output",type=Path)
-    parser.add_argument("--logic",type=Path,help="Second pass: relationship and evidence by page ID")
+    parser.add_argument("--design",type=Path,help="Free composition and editable visual layers by page ID")
+    parser.add_argument("--proofs",type=Path,help="Render individual editable page proofs in a working directory")
+    parser.add_argument("--page",help="Redraw only this page ID in --proofs")
+    parser.add_argument("--assemble",type=Path,help="Check current page proofs and compose the deck")
+    parser.add_argument("--logic",type=Path,help="Compatibility with the v4.2 preset selector")
     parser.add_argument("--plan-only",action="store_true",help="Write the layout decision report without drawing")
     args=parser.parse_args()
-    build(args.plan,args.output,args.logic,args.plan_only)
+    build(args.plan,args.output,args.logic,args.plan_only,design_file=args.design,
+          proofs=args.proofs,page_id=args.page,assemble=args.assemble)
 

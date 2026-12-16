@@ -38,7 +38,7 @@ def outline(data):
         if 'standard' in p:
             continue
         strings(p,'question','claim')
-        require(not {'layout','relation','type','exhibit'} & set(p),'第一步只拆观点和证据，把关系和版式放到第二步')
+        require(not {'layout','relation','type','exhibit','layers','concept','prefer'} & set(p),'第一步只拆观点和证据，把逻辑和画面放到第二步')
         pts=p.get('points')
         require(isinstance(pts,list) and pts,f"第 {index} 页没有依据")
         for point in pts:
@@ -183,7 +183,7 @@ def plan(data, logic):
 
 def prepare(data,logic_file):
     if not logic_file:
-        raise ValueError('先完成全稿观点，再用 --logic 指定关系稿')
+        raise ValueError('先完成全稿观点，再用 --design 指定逐页构图。旧版可用 --logic')
     return plan(data,json.loads(Path(logic_file).read_text(encoding='utf-8-sig')))
 
 if __name__=='__main__':

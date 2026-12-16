@@ -1,48 +1,53 @@
-# 星动纪元 GTM 制稿助手 v4.2
+# 星动纪元 GTM 制稿助手 v4.3
 
-**[下载 v4.2 技能包](https://github.com/xyzxy555-svg/robotera-gtm-ppt/raw/refs/heads/main/dist/robotera-gtm-ppt.zip?v=4.2.0)** · [Lovable 制稿助手](https://robotera-gtm-ppt.lovable.app/) · [选版指南](references/selection.md) · [12 种原稿构图](references/native-layouts.md) · [校验码](dist/SHA256SUMS)
+**[下载 v4.3 技能包](https://github.com/xyzxy555-svg/robotera-gtm-ppt/raw/refs/heads/main/dist/robotera-gtm-ppt.zip?v=4.3.0)** · [Lovable 制稿助手](https://robotera-gtm-ppt.lovable.app/) · [构图与素材指南](references/art-direction.md) · [自由画布](references/canvas.md) · [校验码](dist/SHA256SUMS)
 
-将文字、数据表、照片或旧稿做成星动纪元风格的可编辑 PowerPoint。适用于销售方案、产品介绍、客户案例、项目计划和 GTM 汇报。
+用星动纪元的视觉语言制作可编辑 PPT。根据每页真正要讲的事重新构图。适用于销售方案、客户案例、产品介绍、GTM 汇报和陌生主题。
 
-## 把这个链接发给豆包或 WorkBuddy
+## 直接发给豆包或 WorkBuddy
 
 ```text
-请读取 https://github.com/xyzxy555-svg/robotera-gtm-ppt 的星动纪元 PPT v4.2 规范和技能包。先按我的需求拆出整套稿每一页要回答的问题、核心观点和证据，连读检查逻辑。再逐页判断因果、流程、递进、总分、主次、并列或对比，区分原因与结果，按分组、要点数、图文和篇幅选择合适的咨询版式或物流原稿构图。不要见三点就排三栏、见四点就排四格。最后套用星动黑灰渐变母版、品牌蓝和微软雅黑，逐页看图检查，交付可编辑 PPTX。只使用已确认的资料，按指定页数制作。
+请读取 https://github.com/xyzxy555-svg/robotera-gtm-ppt 的星动纪元 PPT v4.3 规范和技能包。先根据我的需求和资料梳理全稿，写清每页的问题、观点和依据。逐页判断逻辑，想清观众第一眼看什么、如何读懂。参考物流原稿和咨询案例的构图手法，自由设计每页，不按要点数或固定模板填空。先看可用素材，再按需组合实拍、局部放大、原生图表、可编辑图标、渐变或专门绘制的概念插图。保持星动黑灰渐变母版、品牌蓝、右上白标和微软雅黑。逐页试画、看图修改，再合成整稿复核并交付可编辑 PPTX。概念图须与实拍区分，只使用有依据的事实。
 ```
 
-发完后可直接附上材料和要求，例如「给物流客户做一页案例，左边放现场照片，右边分开写单机峰值、平均节拍和验收目标」。若暂时只想学习风格，读完后简要说明版式和需要的素材，等收到任务再制稿。
+附上主题、受众、材料和页数。也可直接要求从某页开始迭代，保留此前已确认的部分。
 
-## 新主题先写观点，再选版式
+## 如何设计一页新内容
 
-1. 读需求和证据，写清受众、目标、每页的问题和核心判断。连读全稿观点，检查推理是否连贯。
-2. 分清结果、机制、证据和例子。三点可能是两因一果，也可能是三个步骤或一个主张加两个支撑。四点按两个主题分组时可左右排，逐项对照时可上下排，真正有两个独立维度时才用双轴四象限。
-3. 选好构图后再套星动品牌。模型负责理解和分类，脚本结合关系、内容数量、分组、图像与文字长度筛选构图，并记录采用的理由。全程保留可编辑文字、图层和连接线。
+1. **读完整套材料。** 按受众和目的写出每一页要回答的问题、观点和依据，连读检查顺序和缺口。此时不指定模板。
+2. **先想画面。** 逐页分析对象、动作和关系。先看这次能用的图片与数据，按需借用物流原稿的取景、局部放大或引线手法。难页先构思两种不同的讲法，选择最能让人读懂的一种。要点数量只用来估计容量。
+3. **逐页画好再合稿。** 作者可以独立安排文字、原图、任意曲线、透明渐变和 35 个可编辑线性图标。可配合所在平台的生图工具单独创作插图。逐页试画，看图纠正裁切、阅读顺序、证据遗漏和对齐。合稿后再通看整套。
+4. **保持品牌一致。** 正文继承 [黑色母版](assets/black-theme.pptx)，16:9、右上白色标志、银白标题、品牌蓝 #3F66F6。中英文、数字、图表和备注统一微软雅黑。保持已确认的客户、机型、数据口径和素材使用范围。
 
-[观点稿示例](references/outline.json) · [关系稿示例](references/relations.json) · [匹配规则与咨询设计参考](references/selection.md)
+[完整制稿规则](SKILL.md) · [物流 34 页视觉参考](assets/standard-pages.jpg) · [可运行的自由绘图例子](references/canvas.md) · [跨平台文字指令](references/portable-prompt.txt)
 
-下面用虚构的门店培训情境演示 12 种版式。可以对照第一排的三页和第二排的三页，看相同的要点数如何因关系变化而改变构图。
+### 门店培训中的一次耳机试戴
 
-![门店培训示例的 12 种逻辑版式，来自 PowerPoint 实际导出](docs/logic-v4.2.jpg)
+这张虚构示例把一次接待放回顾客行走的空间。入口处问需求，试听台比较听感，在柜台确认体验。概念图由 AI 单独生成，文字、引线与图标在 PowerPoint 内分层绘制。示例只展示构图方法，不代表真实客户或业务项目。
 
-## 星动纪元 PPT 制稿规范
+![虚构耳机门店的自由构图试样](docs/earphones-v4.3.png)
 
-以下规则可在能读取本页的对话中直接使用。能打开文件时，优先读取[完整制稿规则](https://raw.githubusercontent.com/xyzxy555-svg/robotera-gtm-ppt/main/SKILL.md)、[黑色母版](https://raw.githubusercontent.com/xyzxy555-svg/robotera-gtm-ppt/main/assets/black-theme.pptx)和[34 页参考图](https://raw.githubusercontent.com/xyzxy555-svg/robotera-gtm-ppt/main/assets/standard-pages.jpg)。
+### 逐页工作方式
 
-1. **确定讲给谁听。** 按本次受众、核心结论和页数安排内容。单页只做一页，局部修改保留其余原稿。数据取自本次材料，保留统计周期、单位、型号与来源。缺少数值时留空或标明待确认，示例数据只用于理解版式。
-2. **沿用黑色母版。** 使用 16:9 宽屏和微软雅黑。正文采用黑灰渐变，保留右上白色 Logo。在 960 × 540 pt 画幅上沿用原稿的标题位置和信息层级。标题、正文、数字、英文和图表标签统一用微软雅黑。白色标题、灰色说明，重点数字用蓝色 `#3F66F6`。
-3. **按页型复用原稿。** 封面用 P1 的左侧两行标题与右侧抱箱机器人，目录用 P2 的暗色剪影与蓝色编号。公司、洞察、方案、案例的章节扉页依次参考 P3、P14、P18、P27。按本次章节重排编号。封底沿用 P34 的 THANKS、二维码、官网和邮箱。
-4. **让版式服务于结论。** 内容和证据适合既有物流画面时，按[原稿对象与版式](references/native-layouts.md)选取主图、引线、局部标注与数据区域。按材料安排页数，普通正文避免默认排成表格。产品参数参考 P10–12，机型居中、两侧列关键参数。物流全景参考 P19，工程工位参考 P22–23，实施时间轴参考 P24。客户案例参考 P30–31，按现场难题、技术动作和结果配实拍图。动作对比参考 P32，使用连续实拍帧。更多细节见[版式索引](https://raw.githubusercontent.com/xyzxy555-svg/robotera-gtm-ppt/main/references/page-map.md)。
-5. **保留可编辑对象。** 标题、正文、数据图表和图片可独立选择。使用同型号产品原图，保持比例，客户现场照片只用于对应客户。交付前逐页检查换行、遮挡、裁切、Logo、日期和数据口径。
+解压后按 [自由画布说明](references/canvas.md) 创建本次材料对应的 outline.json 和 design.json。由 AI 负责理解与构思，脚本在本地完成绘制。设计不依赖模板编号。试画和合稿之间要实际看图、改稿。脚本会检测试样是否过期，审美和内容仍需看图确认。
+
+```sh
+python -m pip install -r scripts/requirements.txt
+python -B scripts/story.py outline.json
+python -B scripts/render.py outline.json result.pptx --design design.json --proofs proofs
+# 在 Windows PowerPoint 可用时运行 ./scripts/review.ps1 proofs 导图复核
+python -B scripts/render.py outline.json result.pptx --design design.json --assemble proofs
+```
 
 ## 在对话中制作文件
 
-- **能读取文件并制作 PPTX** 时，使用[完整素材与脚本包](https://raw.githubusercontent.com/xyzxy555-svg/robotera-gtm-ppt/main/dist/robotera-gtm-ppt.zip?v=4.2.0)，按包内 `SKILL.md` 选择母版和参考页。可用平台自带的演示文稿工具打开母版，或按下方说明在本地生成。用户的业务材料只用于本次制稿，无需上传到 GitHub。
+- **能读取文件并制作 PPTX** 时，使用[完整素材与脚本包](https://raw.githubusercontent.com/xyzxy555-svg/robotera-gtm-ppt/main/dist/robotera-gtm-ppt.zip?v=4.3.0)，按包内 `SKILL.md` 选择母版和参考页。可用平台自带的演示文稿工具打开母版，或按下方说明在本地生成。用户的业务材料只用于本次制稿，无需上传到 GitHub。
 - **只能阅读网页** 时，按上述规则输出每页标题、结论、分区文案、图片位置、图表数据及参考页码。没有读取到母版或没有实际生成文件时，说明当前可交付的内容。
 - **希望后续对话反复调用** 时，可按下方说明导入本地技能。读取链接只提供当前对话的参考，能否保存为长期技能取决于客户端。
 
 ## 可选安装
 
-**[下载 WorkBuddy / 豆包工作安装包（v4.2.0，约 14.7 MB）](https://github.com/xyzxy555-svg/robotera-gtm-ppt/raw/refs/heads/main/dist/robotera-gtm-ppt.zip?v=4.2.0)**　·　[安装与试排](references/quickstart.md)　·　[查看全部 34 页版式](assets/standard-pages.jpg)
+**[下载 WorkBuddy / 豆包工作安装包（v4.3.0，约 14.8 MB）](https://github.com/xyzxy555-svg/robotera-gtm-ppt/raw/refs/heads/main/dist/robotera-gtm-ppt.zip?v=4.3.0)**　·　[安装与试排](references/quickstart.md)　·　[查看全部 34 页版式](assets/standard-pages.jpg)
 
 产品原图、客户现场照片及品牌标识请在获得相应授权的范围内使用。
 
@@ -63,7 +68,7 @@
 | 产品、工位、进场计划、客户证据 | 依据[版式索引](references/page-map.md)选取图文比例和层级。机器人使用同型号原图，客户数据和照片仅用于对应案例 |
 | 数字汇报 | 使用本次材料的统计周期、数值、单位与证据。原生柱状图和折线图支持编辑数据，漏斗与瀑布图用可编辑图形呈现，修改数值后需重新生成 |
 
-### 物流原稿的 12 种可编辑构图
+### 按需参考物流原稿的可编辑构图
 
 ![12 种版式的 PowerPoint 导出预览](docs/layouts-v4.1.jpg)
 
@@ -73,7 +78,9 @@
 
 客户端需能读取附带资源，并具备本地脚本执行或 PowerPoint 编辑能力。只提供对话的入口可使用[排稿指令](references/portable-prompt.txt)生成逐页文案。脚本生成需要 Python 3.10+、python-pptx、Pillow 和 pypdf。请在打开 PPT 的设备上检查微软雅黑的实际显示。
 
-公开包从随附的 5 份物流 PDF 读取原页配图，复用原稿的可编辑图层。配图分辨率以公开参考稿为准。源目录的 XML 在安装包内按页压缩为 .xml.gz，脚本支持两种格式。新主题示例使用 12 个独立的练习问题。运行后会生成 analysis.plan.md 和 analysis.pptx。示例数据和情境仅用于演示，不代表客户实测。WorkBuddy 和豆包工作客户端尚未实机验收。
+公开包从随附的 5 份物流 PDF 读取原页配图，复用原稿的可编辑图层。配图分辨率以公开参考稿为准。源目录的 XML 在安装包内按页压缩为 .xml.gz，脚本支持两种格式。旧版的 12 个独立练习问题可继续用 --logic 运行。示例数据和情境仅用于演示，不代表客户实测。WorkBuddy 和豆包工作客户端尚未实机验收。
+
+图标取自 [Lucide](https://lucide.dev/)，已转成可编辑的路径。分发时保留 [完整许可证](references/lucide-license.txt)。
 
 ## 维护和打包
 
@@ -83,6 +90,9 @@
 
 ```sh
 python -m pip install -r scripts/requirements.txt
+python -B scripts/inventory.py
+python -B tools/test_canvas.py .
+# 以下用于检查旧版兼容性
 python -B scripts/story.py references/outline.json
 python -B scripts/render.py references/outline.json analysis.pptx --logic references/relations.json --plan-only
 python -B scripts/render.py references/outline.json analysis.pptx --logic references/relations.json
